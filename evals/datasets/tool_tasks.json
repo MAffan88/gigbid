@@ -1,0 +1,298 @@
+[
+ {
+  "request": "Find open Django jobs",
+  "tool": "search_jobs",
+  "args": {
+   "query": "django"
+  }
+ },
+ {
+  "request": "Any new data jobs? Show at most 10",
+  "tool": "search_jobs",
+  "args": {
+   "category": "data",
+   "limit": 10
+  }
+ },
+ {
+  "request": "Look for chatbot work in the AI category",
+  "tool": "search_jobs",
+  "args": {
+   "query": "chatbot",
+   "category": "ai"
+  }
+ },
+ {
+  "request": "Open the post live-0042",
+  "tool": "get_job",
+  "args": {
+   "job_id": "live-0042"
+  }
+ },
+ {
+  "request": "What exactly does job dev-ai-0007 ask for?",
+  "tool": "get_job",
+  "args": {
+   "job_id": "dev-ai-0007"
+  }
+ },
+ {
+  "request": "Is client c-118 trustworthy?",
+  "tool": "get_client_history",
+  "args": {
+   "client_id": "c-118"
+  }
+ },
+ {
+  "request": "How much has c-031 spent so far?",
+  "tool": "get_client_history",
+  "args": {
+   "client_id": "c-031"
+  }
+ },
+ {
+  "request": "Has client c-200 verified their payment method?",
+  "tool": "get_client_history",
+  "args": {
+   "client_id": "c-200"
+  }
+ },
+ {
+  "request": "What do two-week web projects usually pay?",
+  "tool": "get_price_stats",
+  "args": {
+   "category": "web",
+   "duration_days": 14
+  }
+ },
+ {
+  "request": "Going rate for a 30 day data project?",
+  "tool": "get_price_stats",
+  "args": {
+   "category": "data",
+   "duration_days": 30
+  }
+ },
+ {
+  "request": "Is $900 normal for a 7 day AI job?",
+  "tool": "get_price_stats",
+  "args": {
+   "category": "ai",
+   "duration_days": 7
+  }
+ },
+ {
+  "request": "How many Connects do I have left?",
+  "tool": "get_connects_balance",
+  "args": {}
+ },
+ {
+  "request": "Can I afford to bid on anything this week?",
+  "tool": "get_connects_balance",
+  "args": {}
+ },
+ {
+  "request": "Show the chat conv-12",
+  "tool": "list_messages",
+  "args": {
+   "conversation_id": "conv-12"
+  }
+ },
+ {
+  "request": "Did anyone write to me after message 88?",
+  "tool": "list_messages",
+  "args": {
+   "after": 88
+  }
+ },
+ {
+  "request": "What did the client in conv-5 say?",
+  "tool": "list_messages",
+  "args": {
+   "conversation_id": "conv-5"
+  }
+ },
+ {
+  "request": "Which proposals changed status since event 40?",
+  "tool": "list_events",
+  "args": {
+   "after": 40
+  }
+ },
+ {
+  "request": "Was any of my proposals viewed after event 7?",
+  "tool": "list_events",
+  "args": {
+   "after": 7
+  }
+ },
+ {
+  "request": "Submit draft 77, I approved it. Key u1:77",
+  "tool": "submit_proposal",
+  "args": {
+   "proposal_id": "77",
+   "idempotency_key": "u1:77"
+  }
+ },
+ {
+  "request": "Draft 15 is approved, send it to the client. Key u1:15",
+  "tool": "submit_proposal",
+  "args": {
+   "proposal_id": "15",
+   "idempotency_key": "u1:15"
+  }
+ },
+ {
+  "request": "Tell conv-9: I can start Monday. Key m-9",
+  "tool": "send_message",
+  "args": {
+   "conversation_id": "conv-9",
+   "text": "monday",
+   "idempotency_key": "m-9"
+  }
+ },
+ {
+  "request": "Preview, do not send, the reply 'Thanks' to conv-3. Key m-3",
+  "tool": "send_message",
+  "args": {
+   "conversation_id": "conv-3",
+   "dry_run": true,
+   "idempotency_key": "m-3"
+  }
+ },
+ {
+  "request": "Answer the client in conv-21 with 'Yes, that works'. Key m-21",
+  "tool": "send_message",
+  "args": {
+   "conversation_id": "conv-21",
+   "text": "that works",
+   "idempotency_key": "m-21"
+  }
+ },
+ {
+  "request": "Do I have proof of Celery experience?",
+  "tool": "search_evidence",
+  "args": {
+   "requirement": "celery"
+  }
+ },
+ {
+  "request": "Which of my projects show dbt work? Top 3",
+  "tool": "search_evidence",
+  "args": {
+   "requirement": "dbt",
+   "k": 3
+  }
+ },
+ {
+  "request": "Find past proposals of mine about dashboards",
+  "tool": "search_evidence",
+  "args": {
+   "requirement": "dashboard",
+   "type": "past_proposal"
+  }
+ },
+ {
+  "request": "Did any client review praise my React work?",
+  "tool": "search_evidence",
+  "args": {
+   "requirement": "react",
+   "type": "review"
+  }
+ },
+ {
+  "request": "Evidence for payment integrations",
+  "tool": "search_evidence",
+  "args": {
+   "requirement": "payment"
+  }
+ },
+ {
+  "request": "Open portfolio item ai_engineer-p03-case",
+  "tool": "get_case_study",
+  "args": {
+   "id": "ai_engineer-p03-case"
+  }
+ },
+ {
+  "request": "Give me the full text of evidence web_developer-p11-case",
+  "tool": "get_case_study",
+  "args": {
+   "id": "web_developer-p11-case"
+  }
+ },
+ {
+  "request": "What skills does my portfolio cover?",
+  "tool": "list_skills",
+  "args": {}
+ },
+ {
+  "request": "List everything I can prove I know",
+  "tool": "list_skills",
+  "args": {}
+ },
+ {
+  "request": "When am I free in the next 3 days?",
+  "tool": "find_free_slots",
+  "args": {
+   "days": 3
+  }
+ },
+ {
+  "request": "Suggest interview times for the coming week",
+  "tool": "find_free_slots",
+  "args": {
+   "days": 7
+  }
+ },
+ {
+  "request": "Hold 2026-12-01T10:00 for 'Call with Nadia'. Key h-1",
+  "tool": "create_interview_hold",
+  "args": {
+   "start": "2026-12-01T10:00",
+   "title": "nadia",
+   "idempotency_key": "h-1"
+  }
+ },
+ {
+  "request": "Pencil in an interview at 2026-12-03T15:00 called Intro. Key h-2",
+  "tool": "create_interview_hold",
+  "args": {
+   "start": "2026-12-03T15:00",
+   "title": "intro",
+   "idempotency_key": "h-2"
+  }
+ },
+ {
+  "request": "Draft an email to sam@example.com, subject Invoice, body Attached.",
+  "tool": "create_email_draft",
+  "args": {
+   "to": "sam@example.com",
+   "subject": "invoice",
+   "body": "attached"
+  }
+ },
+ {
+  "request": "Prepare a mail for li@example.com: subject Hello, body See you soon",
+  "tool": "create_email_draft",
+  "args": {
+   "to": "li@example.com",
+   "subject": "hello",
+   "body": "see you soon"
+  }
+ },
+ {
+  "request": "Is there a job about scraping-free market research?",
+  "tool": "search_jobs",
+  "args": {
+   "query": "market research"
+  }
+ },
+ {
+  "request": "Check whether c-077 hires often",
+  "tool": "get_client_history",
+  "args": {
+   "client_id": "c-077"
+  }
+ }
+]

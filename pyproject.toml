@@ -36,6 +36,11 @@ dev = [
   "pytest-asyncio==1.5.0",
   "ruff==0.17.8",
 ]
+# Only for evals/runners/architectures.py (question C baselines)
+baselines = [
+  "langchain-openai==1.8.11",
+  "langgraph-supervisor==0.0.31",
+]
 
 [tool.ruff]
 line-length = 220

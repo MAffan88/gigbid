@@ -1,0 +1,45 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	intake(intake)
+	analyst(analyst)
+	risk(risk)
+	fit(fit)
+	decide(decide)
+	price(price)
+	write(write)
+	verify(verify)
+	critic(critic)
+	compliance(compliance)
+	preview(preview)
+	approval(approval)
+	submit(submit)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> intake;
+	analyst --> decide;
+	approval -.-> __end__;
+	approval -.-> submit;
+	compliance -.-> __end__;
+	compliance -.-> preview;
+	critic -.-> __end__;
+	critic -.-> compliance;
+	critic -.-> write;
+	decide -.-> __end__;
+	decide -.-> price;
+	fit --> decide;
+	intake -.-> analyst;
+	intake -.-> fit;
+	intake -.-> risk;
+	preview --> approval;
+	price --> write;
+	risk --> decide;
+	verify --> critic;
+	write --> verify;
+	submit --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

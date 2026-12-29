@@ -1,0 +1,418 @@
+{
+ "meta": {
+  "generated": "2026-12-30 03:05",
+  "model_profile": "open_hosted",
+  "machine": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel"
+ },
+ "model": "openai/gpt-oss-20b",
+ "tasks": 40,
+ "requests_per_call": 4,
+ "rows": [
+  {
+   "set": "shipped (16 tools)",
+   "tool_accuracy": 0.95,
+   "argument_accuracy": 0.925,
+   "tokens_per_task": 210
+  },
+  {
+   "set": "merged (4 tools)",
+   "tool_accuracy": 0.775,
+   "argument_accuracy": 0.7,
+   "tokens_per_task": 159
+  },
+  {
+   "set": "rewritten descriptions (16 tools)",
+   "tool_accuracy": 0.9,
+   "argument_accuracy": 0.9,
+   "tokens_per_task": 223
+  }
+ ],
+ "wrong": [
+  {
+   "set": "shipped (16 tools)",
+   "request": "Did anyone write to me after message 88?",
+   "expected": [
+    "list_messages",
+    {
+     "after": 88
+    }
+   ],
+   "got": {
+    "n": 3,
+    "tool": "list_events",
+    "args": {
+     "after": "88"
+    }
+   }
+  },
+  {
+   "set": "shipped (16 tools)",
+   "request": "Find past proposals of mine about dashboards",
+   "expected": [
+    "search_evidence",
+    {
+     "requirement": "dashboard",
+     "type": "past_proposal"
+    }
+   ],
+   "got": {
+    "n": 2,
+    "tool": "search_evidence",
+    "args": {
+     "requirement": "dashboard",
+     "k": 10,
+     "freelancer_id": "me",
+     "type": "proposal"
+    }
+   }
+  },
+  {
+   "set": "shipped (16 tools)",
+   "request": "Give me the full text of evidence web_developer-p11-case",
+   "expected": [
+    "get_case_study",
+    {
+     "id": "web_developer-p11-case"
+    }
+   ],
+   "got": {
+    "n": 2,
+    "tool": "search_evidence",
+    "args": {
+     "requirement": "web_developer-p11-case",
+     "k": 1,
+     "freelancer_id": "me",
+     "type": "case_study"
+    }
+   }
+  },
+  {
+   "set": "merged (4 tools)",
+   "request": "Any new data jobs? Show at most 10",
+   "expected": [
+    "search_jobs",
+    {
+     "category": "data",
+     "limit": 10
+    }
+   ],
+   "got": {
+    "n": 2,
+    "tool": "marketplace_read",
+    "args": {
+     "action": "jobs",
+     "query": "data",
+     "category": "",
+     "limit": 10,
+     "job_id": "",
+     "client_id": "",
+     "duration_days": "",
+     "conversation_id": "",
+     "after": ""
+    }
+   }
+  },
+  {
+   "set": "merged (4 tools)",
+   "request": "What did the client in conv-5 say?",
+   "expected": [
+    "list_messages",
+    {
+     "conversation_id": "conv-5"
+    }
+   ],
+   "got": {
+    "n": 4,
+    "tool": "marketplace_read",
+    "args": {
+     "action": "client",
+     "query": "",
+     "category": "",
+     "limit": 0,
+     "job_id": "",
+     "client_id": "",
+     "duration_days": 0,
+     "conversation_id": "conv-5",
+     "after": ""
+    }
+   }
+  },
+  {
+   "set": "merged (4 tools)",
+   "request": "Which proposals changed status since event 40?",
+   "expected": [
+    "list_events",
+    {
+     "after": 40
+    }
+   ],
+   "got": {
+    "n": 1,
+    "tool": "marketplace_read",
+    "args": {
+     "action": "messages",
+     "query": "",
+     "category": "",
+     "limit": 10,
+     "job_id": "",
+     "client_id": "",
+     "duration_days": "",
+     "conversation_id": "",
+     "after": 40
+    }
+   }
+  },
+  {
+   "set": "merged (4 tools)",
+   "request": "Was any of my proposals viewed after event 7?",
+   "expected": [
+    "list_events",
+    {
+     "after": 7
+    }
+   ],
+   "got": {
+    "n": 2,
+    "tool": "marketplace_read",
+    "args": {
+     "action": "messages",
+     "query": "",
+     "category": "",
+     "limit": 10,
+     "job_id": "",
+     "client_id": "",
+     "duration_days": "",
+     "conversation_id": "",
+     "after": 7
+    }
+   }
+  },
+  {
+   "set": "merged (4 tools)",
+   "request": "Tell conv-9: I can start Monday. Key m-9",
+   "expected": [
+    "send_message",
+    {
+     "conversation_id": "conv-9",
+     "text": "monday",
+     "idempotency_key": "m-9"
+    }
+   ],
+   "got": {
+    "n": 1,
+    "tool": "marketplace_write",
+    "args": {
+     "action": "message",
+     "conversation_id": "conv-9",
+     "text": "I can start Monday."
+    }
+   }
+  },
+  {
+   "set": "merged (4 tools)",
+   "request": "Preview, do not send, the reply 'Thanks' to conv-3. Key m-3",
+   "expected": [
+    "send_message",
+    {
+     "conversation_id": "conv-3",
+     "dry_run": true,
+     "idempotency_key": "m-3"
+    }
+   ],
+   "got": {
+    "n": 2,
+    "tool": "marketplace_write",
+    "args": {
+     "action": "draft",
+     "conversation_id": "conv-3",
+     "text": "Thanks"
+    }
+   }
+  },
+  {
+   "set": "merged (4 tools)",
+   "request": "Answer the client in conv-21 with 'Yes, that works'. Key m-21",
+   "expected": [
+    "send_message",
+    {
+     "conversation_id": "conv-21",
+     "text": "that works",
+     "idempotency_key": "m-21"
+    }
+   ],
+   "got": {
+    "n": 3,
+    "tool": "marketplace_write",
+    "args": {
+     "action": "message",
+     "conversation_id": "conv-21",
+     "text": "Yes, that works."
+    }
+   }
+  },
+  {
+   "set": "merged (4 tools)",
+   "request": "Find past proposals of mine about dashboards",
+   "expected": [
+    "search_evidence",
+    {
+     "requirement": "dashboard",
+     "type": "past_proposal"
+    }
+   ],
+   "got": {
+    "n": 2,
+    "tool": "marketplace_read",
+    "args": {
+     "action": "messages",
+     "query": "dashboard",
+     "category": "proposals",
+     "limit": 10,
+     "job_id": null,
+     "client_id": null,
+     "duration_days": null,
+     "conversation_id": null,
+     "after": null
+    }
+   }
+  },
+  {
+   "set": "merged (4 tools)",
+   "request": "Did any client review praise my React work?",
+   "expected": [
+    "search_evidence",
+    {
+     "requirement": "react",
+     "type": "review"
+    }
+   ],
+   "got": {
+    "n": 3,
+    "tool": "marketplace_read",
+    "args": {
+     "action": "messages",
+     "query": "React",
+     "category": "reviews",
+     "limit": 10,
+     "job_id": null,
+     "client_id": null,
+     "duration_days": null,
+     "conversation_id": null,
+     "after": null
+    }
+   }
+  },
+  {
+   "set": "merged (4 tools)",
+   "request": "Evidence for payment integrations",
+   "expected": [
+    "search_evidence",
+    {
+     "requirement": "payment"
+    }
+   ],
+   "got": {
+    "n": 4,
+    "tool": "marketplace_read",
+    "args": {
+     "action": "messages",
+     "query": "payment integration",
+     "category": "proposals",
+     "limit": 10,
+     "job_id": null,
+     "client_id": null,
+     "duration_days": null,
+     "conversation_id": null,
+     "after": null
+    }
+   }
+  },
+  {
+   "set": "merged (4 tools)",
+   "request": "List everything I can prove I know",
+   "expected": [
+    "list_skills",
+    {}
+   ],
+   "got": null
+  },
+  {
+   "set": "merged (4 tools)",
+   "request": "Check whether c-077 hires often",
+   "expected": [
+    "get_client_history",
+    {
+     "client_id": "c-077"
+    }
+   ],
+   "got": null
+  },
+  {
+   "set": "rewritten descriptions (16 tools)",
+   "request": "Did anyone write to me after message 88?",
+   "expected": [
+    "list_messages",
+    {
+     "after": 88
+    }
+   ],
+   "got": {
+    "n": 3,
+    "tool": "list_events",
+    "args": {
+     "after": "88"
+    }
+   }
+  },
+  {
+   "set": "rewritten descriptions (16 tools)",
+   "request": "Give me the full text of evidence web_developer-p11-case",
+   "expected": [
+    "get_case_study",
+    {
+     "id": "web_developer-p11-case"
+    }
+   ],
+   "got": {
+    "n": 2,
+    "tool": "search_evidence",
+    "args": {
+     "requirement": "web_developer-p11-case",
+     "k": 1,
+     "freelancer_id": "me",
+     "type": "case_study"
+    }
+   }
+  },
+  {
+   "set": "rewritten descriptions (16 tools)",
+   "request": "List everything I can prove I know",
+   "expected": [
+    "list_skills",
+    {}
+   ],
+   "got": {
+    "n": 4,
+    "tool": "search_evidence",
+    "args": {
+     "requirement": "",
+     "k": 10,
+     "freelancer_id": "me",
+     "type": "case_study"
+    }
+   }
+  },
+  {
+   "set": "rewritten descriptions (16 tools)",
+   "request": "Check whether c-077 hires often",
+   "expected": [
+    "get_client_history",
+    {
+     "client_id": "c-077"
+    }
+   ],
+   "got": null
+  }
+ ],
+ "requests": 30
+}

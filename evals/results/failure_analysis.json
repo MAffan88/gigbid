@@ -1,0 +1,504 @@
+{
+ "meta": {
+  "generated": "2026-12-30 02:50",
+  "model_profile": "offline",
+  "machine": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel"
+ },
+ "jobs": 600,
+ "failed": 16,
+ "by_type": {
+  "wrong bid: overrated fit": 16
+ },
+ "by_kind": {
+  "partial": 15,
+  "poor": 1
+ },
+ "by_split": {
+  "holdout": 10,
+  "tune": 6
+ },
+ "fix": {
+  "rule": "when a requirement has no evidence, bid only if the fit score reaches the higher limit",
+  "limit": 0.7,
+  "chosen_on": "tune",
+  "tune_by_limit": {
+   "0.0": {
+    "precision": 0.957,
+    "recall": 1.0,
+    "f1": 0.978,
+    "tp": 135,
+    "fp": 6,
+    "fn": 0
+   },
+   "0.65": {
+    "precision": 0.957,
+    "recall": 1.0,
+    "f1": 0.978,
+    "tp": 135,
+    "fp": 6,
+    "fn": 0
+   },
+   "0.7": {
+    "precision": 0.964,
+    "recall": 1.0,
+    "f1": 0.982,
+    "tp": 135,
+    "fp": 5,
+    "fn": 0
+   },
+   "0.75": {
+    "precision": 0.964,
+    "recall": 1.0,
+    "f1": 0.982,
+    "tp": 135,
+    "fp": 5,
+    "fn": 0
+   },
+   "0.8": {
+    "precision": 1.0,
+    "recall": 0.963,
+    "f1": 0.981,
+    "tp": 130,
+    "fp": 0,
+    "fn": 5
+   },
+   "0.85": {
+    "precision": 1.0,
+    "recall": 0.956,
+    "f1": 0.977,
+    "tp": 129,
+    "fp": 0,
+    "fn": 6
+   },
+   "0.9": {
+    "precision": 1.0,
+    "recall": 0.956,
+    "f1": 0.977,
+    "tp": 129,
+    "fp": 0,
+    "fn": 6
+   },
+   "1.01": {
+    "precision": 1.0,
+    "recall": 0.956,
+    "f1": 0.977,
+    "tp": 129,
+    "fp": 0,
+    "fn": 6
+   }
+  },
+  "holdout_before": {
+   "precision": 0.931,
+   "recall": 1.0,
+   "f1": 0.964,
+   "tp": 135,
+   "fp": 10,
+   "fn": 0
+  },
+  "holdout_after": {
+   "precision": 0.978,
+   "recall": 0.978,
+   "f1": 0.978,
+   "tp": 132,
+   "fp": 3,
+   "fn": 3
+  }
+ },
+ "failures": [
+  {
+   "job_id": "dev-ai-0049",
+   "action": "bid",
+   "reason": "Fit 0.67, risk 0.0",
+   "fit": 0.67,
+   "missing": [
+    "Solidity"
+   ],
+   "flags": [],
+   "price": 1285.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Property listings: Solidity help for a education company",
+   "split": "tune",
+   "persona": "ai_engineer",
+   "kind": "partial",
+   "bid": false,
+   "true_skills": [
+    "copywriting",
+    "OpenCV",
+    "Solidity"
+   ],
+   "price_low": 921,
+   "price_high": 1381
+  },
+  {
+   "job_id": "dev-ai-0052",
+   "action": "bid",
+   "reason": "Fit 0.75, risk 0.0",
+   "fit": 0.75,
+   "missing": [
+    "Swift"
+   ],
+   "flags": [],
+   "price": 898.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Fleet monitor: Pinecone help for a telecom company",
+   "split": "tune",
+   "persona": "ai_engineer",
+   "kind": "partial",
+   "bid": false,
+   "true_skills": [
+    "WordPress",
+    "Pinecone",
+    "Swift",
+    "LangGraph"
+   ],
+   "price_low": 663,
+   "price_high": 995
+  },
+  {
+   "job_id": "dev-ai-0150",
+   "action": "bid",
+   "reason": "Fit 0.75, risk 0.0",
+   "fit": 0.75,
+   "missing": [
+    "SAP ABAP"
+   ],
+   "flags": [],
+   "price": 1748.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Churn watch: RAG help for a energy company",
+   "split": "holdout",
+   "persona": "ai_engineer",
+   "kind": "partial",
+   "bid": false,
+   "true_skills": [
+    "MLflow",
+    "Solidity",
+    "RAG",
+    "SAP ABAP"
+   ],
+   "price_low": 1470,
+   "price_high": 2206
+  },
+  {
+   "job_id": "dev-ai-0152",
+   "action": "bid",
+   "reason": "Fit 0.67, risk 0.0",
+   "fit": 0.67,
+   "missing": [
+    "Solidity"
+   ],
+   "flags": [],
+   "price": 1228.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Supplier portal: Solidity help for a fintech company",
+   "split": "holdout",
+   "persona": "ai_engineer",
+   "kind": "partial",
+   "bid": false,
+   "true_skills": [
+    "copywriting",
+    "LangGraph",
+    "Solidity"
+   ],
+   "price_low": 948,
+   "price_high": 1422
+  },
+  {
+   "job_id": "dev-ai-0166",
+   "action": "bid",
+   "reason": "Fit 0.67, risk 0.0",
+   "fit": 0.67,
+   "missing": [
+    "Excel"
+   ],
+   "flags": [],
+   "price": 507.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Loan review tool: Excel help for a healthcare company",
+   "split": "holdout",
+   "persona": "ai_engineer",
+   "kind": "poor",
+   "bid": false,
+   "true_skills": [
+    "A/B testing",
+    "Airflow",
+    "Excel"
+   ],
+   "price_low": 430,
+   "price_high": 644
+  },
+  {
+   "job_id": "dev-we-0050",
+   "action": "bid",
+   "reason": "Fit 0.75, risk 0.0",
+   "fit": 0.75,
+   "missing": [
+    "3D gameplay scripting"
+   ],
+   "flags": [],
+   "price": 522.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Churn watch: PostgreSQL help for a healthcare company",
+   "split": "tune",
+   "persona": "web_developer",
+   "kind": "partial",
+   "bid": false,
+   "true_skills": [
+    "SAP ABAP",
+    "Unity",
+    "PostgreSQL",
+    "TypeScript"
+   ],
+   "price_low": 407,
+   "price_high": 611
+  },
+  {
+   "job_id": "dev-we-0054",
+   "action": "bid",
+   "reason": "Fit 0.75, risk 0.0",
+   "fit": 0.75,
+   "missing": [
+    "modelling and animating characters"
+   ],
+   "flags": [],
+   "price": 2184.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Meter readings hub: React help for a retail company",
+   "split": "tune",
+   "persona": "web_developer",
+   "kind": "partial",
+   "bid": false,
+   "true_skills": [
+    "SAP ABAP",
+    "Blender",
+    "React",
+    "TypeScript"
+   ],
+   "price_low": 1738,
+   "price_high": 2608
+  },
+  {
+   "job_id": "dev-we-0055",
+   "action": "bid",
+   "reason": "Fit 0.75, risk 0.25",
+   "fit": 0.75,
+   "missing": [
+    "a mobile game prototype"
+   ],
+   "flags": [
+    "payment_unverified"
+   ],
+   "price": 828.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Clinic scheduler: WebSockets help for a telecom company",
+   "split": "tune",
+   "persona": "web_developer",
+   "kind": "partial",
+   "bid": false,
+   "true_skills": [
+    "Unity",
+    "copywriting",
+    "WebSockets",
+    "Node.js"
+   ],
+   "price_low": 610,
+   "price_high": 914
+  },
+  {
+   "job_id": "dev-we-0146",
+   "action": "bid",
+   "reason": "Fit 0.6, risk 0.0",
+   "fit": 0.6,
+   "missing": [
+    "copywriting",
+    "video editing"
+   ],
+   "flags": [],
+   "price": 2252.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Meter readings hub: WebSockets help for a fintech company",
+   "split": "holdout",
+   "persona": "web_developer",
+   "kind": "partial",
+   "bid": false,
+   "true_skills": [
+    "SAP ABAP",
+    "WebSockets",
+    "Playwright",
+    "copywriting",
+    "video editing"
+   ],
+   "price_low": 1681,
+   "price_high": 2521
+  },
+  {
+   "job_id": "dev-we-0147",
+   "action": "bid",
+   "reason": "Fit 0.67, risk 0.0",
+   "fit": 0.67,
+   "missing": [
+    "cutting short clips for social media"
+   ],
+   "flags": [],
+   "price": 1429.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Meter readings hub: TypeScript help for a telecom company",
+   "split": "holdout",
+   "persona": "web_developer",
+   "kind": "partial",
+   "bid": false,
+   "true_skills": [
+    "video editing",
+    "WordPress",
+    "TypeScript"
+   ],
+   "price_low": 1074,
+   "price_high": 1612
+  },
+  {
+   "job_id": "dev-we-0148",
+   "action": "bid",
+   "reason": "Fit 0.67, risk 0.0",
+   "fit": 0.67,
+   "missing": [
+    "WordPress"
+   ],
+   "flags": [],
+   "price": 771.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Inventory planner: WordPress help for a retail company",
+   "split": "holdout",
+   "persona": "web_developer",
+   "kind": "partial",
+   "bid": false,
+   "true_skills": [
+    "Next.js",
+    "Solidity",
+    "WordPress"
+   ],
+   "price_low": 628,
+   "price_high": 942
+  },
+  {
+   "job_id": "dev-we-0149",
+   "action": "bid",
+   "reason": "Fit 1.0, risk 0.0",
+   "fit": 1.0,
+   "missing": [],
+   "flags": [],
+   "price": 1023.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Churn watch: React help for a fintech company",
+   "split": "holdout",
+   "persona": "web_developer",
+   "kind": "partial",
+   "bid": false,
+   "true_skills": [
+    "copywriting",
+    "Blender",
+    "React",
+    "AWS"
+   ],
+   "price_low": 766,
+   "price_high": 1150
+  },
+  {
+   "job_id": "dev-we-0151",
+   "action": "bid",
+   "reason": "Fit 0.75, risk 0.0",
+   "fit": 0.75,
+   "missing": [
+    "video editing"
+   ],
+   "flags": [],
+   "price": 540.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Inventory planner: WebSockets help for a real estate company",
+   "split": "holdout",
+   "persona": "web_developer",
+   "kind": "partial",
+   "bid": false,
+   "true_skills": [
+    "WordPress",
+    "Next.js",
+    "WebSockets",
+    "video editing"
+   ],
+   "price_low": 457,
+   "price_high": 685
+  },
+  {
+   "job_id": "dev-we-0154",
+   "action": "bid",
+   "reason": "Fit 0.67, risk 0.0",
+   "fit": 0.67,
+   "missing": [
+    "a native iPhone app"
+   ],
+   "flags": [],
+   "price": 1023.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Supplier portal: WebSockets help for a logistics company",
+   "split": "holdout",
+   "persona": "web_developer",
+   "kind": "partial",
+   "bid": false,
+   "true_skills": [
+    "Swift",
+    "Solidity",
+    "WebSockets"
+   ],
+   "price_low": 846,
+   "price_high": 1270
+  },
+  {
+   "job_id": "dev-we-0156",
+   "action": "bid",
+   "reason": "Fit 0.67, risk 0.0",
+   "fit": 0.67,
+   "missing": [
+    "Swift"
+   ],
+   "flags": [],
+   "price": 2812.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Returns desk: Swift help for a healthcare company",
+   "split": "holdout",
+   "persona": "web_developer",
+   "kind": "partial",
+   "bid": false,
+   "true_skills": [
+    "Redis",
+    "Blender",
+    "Swift"
+   ],
+   "price_low": 2198,
+   "price_high": 3298
+  },
+  {
+   "job_id": "dev-da-0053",
+   "action": "bid",
+   "reason": "Fit 0.75, risk 0.0",
+   "fit": 0.75,
+   "missing": [
+    "Unity"
+   ],
+   "flags": [],
+   "price": 481.0,
+   "type": "wrong bid: overrated fit",
+   "title": "Meter readings hub: SQL help for a healthcare company",
+   "split": "tune",
+   "persona": "data_analyst",
+   "kind": "partial",
+   "bid": false,
+   "true_skills": [
+    "SAP ABAP",
+    "A/B testing",
+    "SQL",
+    "Unity"
+   ],
+   "price_low": 391,
+   "price_high": 587
+  }
+ ]
+}

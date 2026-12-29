@@ -19,6 +19,14 @@ CITE = re.compile(r"\s*\[[\w-]+\]")
 FILLER = set(["have", "has", "had", "did", "done", "used", "using", "also", "work", "worked", "project", "similar", "client", "clients", "which", "result", "delivered", "built", "experience"])
 
 
+PLAIN = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-", "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u00a0": " ", "\u202f": " "})
+
+
+def plain(text: str) -> str:
+    """Language models like special hyphens, quotes and spaces, which would stop words and evidence ids from matching."""
+    return text.translate(PLAIN)
+
+
 @lru_cache
 def _tools() -> list[str]:
     from rag.ingest.loaders import load_items
@@ -32,7 +40,9 @@ def split_sentences(text: str) -> list[str]:
 
 
 def is_claim(s: str) -> bool:
-    bare = CITE.sub("", s)
+    bare = CITE.sub("", plain(s))
+    if not re.search(r"[A-Za-z]{2}", bare):
+        return False  # a list number on its own
     if bare.endswith("?") or (INTENT.search(bare) and not PAST.search(bare)):
         return False  # plans and questions are not statements about past experience
     return bool(FIRST_PERSON.search(bare))
@@ -59,7 +69,15 @@ def score_claim(claim: str, ev: dict) -> float:
 def verify_claims(draft: str, evidence: list[dict]) -> list[Claim]:
     th, out = load_config()["thresholds"], []
     for text in filter(is_claim, split_sentences(draft)):
-        score, ev = max(((score_claim(text, e), e) for e in evidence), key=lambda x: x[0], default=(0.0, None))
+        bare = plain(text)
+        cited = []
+        for e in evidence:  # an evidence id is a citation, not a number the claim has to prove
+            bare, n = re.subn(rf"(?<![\w-]){re.escape(e['evidence_id'])}(?![\w-])", "", bare)
+            cited += [e] * bool(n)
+        options = [(score_claim(bare, e), e) for e in evidence]
+        if len(cited) > 1:  # a sentence may join several projects if it cites them
+            options.append((score_claim(bare, {**cited[0], "text": " ".join(map(_text, cited))}), cited[0]))
+        score, ev = max(options, key=lambda x: x[0], default=(0.0, None))
         label = "supported" if score >= th["claim_supported"] else "partly_supported" if score >= th["claim_partial"] else "unsupported"
         out.append(Claim(text=text, label=label, score=round(score, 3), evidence_ids=[ev["evidence_id"]] if ev and label != "unsupported" else []))
     return out

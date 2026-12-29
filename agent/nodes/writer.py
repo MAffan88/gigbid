@@ -4,6 +4,7 @@ import re
 from agent.guardrails import untrusted
 from agent.handoffs import Critique, JobSpec, ProposalDraft
 from agent.llm import run_node
+from rag.verify import plain
 
 
 def _summary(ev: dict) -> str:
@@ -61,7 +62,7 @@ async def write(spec: JobSpec, evidence: list[dict], critique: Critique | None =
     res = await run_node("writer", f"JOB\n{untrusted(spec.title + '. Needs: ' + '; '.join(spec.requirements))}\n\nEVIDENCE\n{ev}", max_tokens=320,
                          strategy=strategy.replace("_", " "), feedback="; ".join(critique.reasons) if critique else "none", style="; ".join(style or []) or "none")
     if res:
-        draft.cover_letter = res.text
+        draft.cover_letter = plain(res.text)
         draft.evidence_ids = [e["evidence_id"] for e in evidence if e["evidence_id"] in res.text] or draft.evidence_ids
     draft.cover_letter = apply_style(draft.cover_letter, style or [])
     return draft, res

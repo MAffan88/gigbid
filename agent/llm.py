@@ -10,6 +10,8 @@ import httpx
 from agent.config import load_config, load_prompt, model_for, profile
 from agent.http import tls
 
+TRANSPORT: httpx.AsyncBaseTransport | None = None  # the evals plug in one that waits for rate limits
+
 
 @dataclass
 class LLMResult:
@@ -28,10 +30,14 @@ async def chat(model: str, system: str, user: str, *, json_mode: bool = False, m
     cfg = load_config()["models"]
     body = {"model": model, "temperature": 0, "seed": 7, "max_tokens": max_tokens,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+    extra = (cfg.get("request_extras") or {}).get(model)
+    if extra:  # reasoning models think before they answer, and that thinking counts as output
+        body |= extra
+        body["max_tokens"] += 700
     if json_mode:
         body["response_format"] = {"type": "json_object"}
     t = time.perf_counter()
-    async with httpx.AsyncClient(timeout=cfg["timeout_s"], verify=tls()) as c:
+    async with httpx.AsyncClient(timeout=cfg["timeout_s"], verify=tls(), transport=TRANSPORT) as c:
         r = await c.post((base_url or profile().get("base_url", "http://localhost:11434/v1")) + "/chat/completions", json=body,
                          headers={"Authorization": f"Bearer {_key()}"})
         r.raise_for_status()

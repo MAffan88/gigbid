@@ -1,0 +1,35 @@
+{
+ "meta": {
+  "generated": "2026-12-30 02:52",
+  "model_profile": "offline",
+  "machine": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel"
+ },
+ "split": "holdout",
+ "rows": [
+  {
+   "variant": "v0_naive",
+   "jobs": 60,
+   "bids": 60,
+   "replies": 38,
+   "replies_per_good_job": 0.633,
+   "reply_rate_of_bids": 0.633,
+   "unsupported_after": 0.0,
+   "p95_s": 7.22,
+   "cost_usd": 0.0
+  },
+  {
+   "variant": "v9_skill_graph",
+   "jobs": 60,
+   "bids": 60,
+   "replies": 38,
+   "replies_per_good_job": 0.633,
+   "reply_rate_of_bids": 0.633,
+   "unsupported_after": 0.0,
+   "p95_s": 7.2,
+   "cost_usd": 0.0
+  }
+ ],
+ "only_v0_replied": 0,
+ "only_shipped_replied": 0,
+ "mcnemar_p": 1.0
+}

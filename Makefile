@@ -6,4 +6,5 @@ e2e: ; cd apps/web && npm run build && npx playwright test
 lint: ; ruff check .
 smoke: ; python -m evals.runners.decision_eval --smoke
 eval: ; python -m evals.runners.rag_eval 20 && python -m evals.runners.decision_eval 12 && python -m evals.runners.experiment 10 && python -m evals.runners.safety_eval && python -m scripts.report
+graphs: ; python -m scripts.graphs
 report: ; python -m scripts.report

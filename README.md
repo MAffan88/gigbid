@@ -2,6 +2,8 @@
 
 GigBid finds freelance jobs, checks them for scams and fit, and drafts proposals in which every claim links to real portfolio evidence. A person approves everything before it is sent.
 
+**Live app:** https://gigbid-production-ad1a8ce1.up.railway.app (reviewers receive a login privately)
+
 **All data here is synthetic**, including the marketplace simulator (`gigsim/`), personas, clients and gold labels. See [docs/DATA_CARD.md](docs/DATA_CARD.md).
 
 ## Run it
@@ -59,5 +61,18 @@ Jobs scored, by type: 39 fit, 12 partial, 18 poor, 9 scam, 6 cheap, 6 injection.
 | Genuine claims wrongly removed | 0 of 180 |
 <!-- /SAFETY -->
 
+### One agent, a supervisor or this graph (open models, small sample)
+<!-- ARCHITECTURES -->
+| System | Right decision | Failed runs | Letters | Claims flagged | Policy breaks | Jobs with a reply | Model calls | Tokens per job | Seconds per job |
+|---|---|---|---|---|---|---|---|---|---|
+| One ReAct agent | 13 of 14 | 0 | 7 | 0.143 | 0 | 4 | 2.6 | 3374 | 9.0 |
+| Prebuilt supervisor | 9 of 14 | 1 | 9 | 0.648 | 0 | 4 | 6.3 | 7203 | 9.0 |
+| Hand-built graph | 13 of 14 | 0 | 7 | 0.0 | 0 | 3 | 2.3 | 884 | 2.3 |
+
+14 jobs, of which 6 are worth a bid. By type: 1 cheap, 6 fit, 1 injection, 2 partial, 2 poor, 2 scam.
+<!-- /ARCHITECTURES -->
+
+The single agent decided as well as the graph. The graph used about a quarter of the tokens. Setup and limits are in the [report](docs/REPORT.md). To repeat it: `pip install -e ".[baselines]"`, put a Groq key in `.env`, then see `evals/runners/architectures.py`.
+
 ## Not done yet
-Public deployment, demo video, live Upwork test, questions A and C, judge calibration and the change request. See [docs/REPORT.md](docs/REPORT.md).
+A language model in the live app, question C on the full 50 jobs (14 done, because of a free daily limit), judge calibration, the change request, a demo video and a run against real Upwork. See [docs/REPORT.md](docs/REPORT.md).
