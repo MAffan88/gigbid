@@ -36,7 +36,7 @@ services:
   marketplace-mcp: {<<: *app, command: python -m mcp_servers.marketplace.server --http, depends_on: [gigsim]}
   portfolio-mcp: {<<: *app, command: python -m mcp_servers.portfolio.server --http}
   workspace-mcp: {<<: *app, command: python -m mcp_servers.workspace.server --http}
-  api: {<<: *app, ports: ["8000:8000"], depends_on: {postgres: {condition: service_healthy}}}
+  api: {<<: *app, command: uvicorn apps.api.main:app --host 0.0.0.0 --port 8000, ports: ["8000:8000"], depends_on: {postgres: {condition: service_healthy}}}
   worker: {<<: *app, command: arq worker.main.WorkerSettings, depends_on: {postgres: {condition: service_healthy}, api: {condition: service_started}, redis: {condition: service_started}}}
   ollama: {image: ollama/ollama, profiles: [open], volumes: ["ollama:/root/.ollama"]}
 volumes: {pg: {}, data: {}, ollama: {}}

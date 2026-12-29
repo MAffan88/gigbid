@@ -3,7 +3,7 @@ on: [push, pull_request]
 env: {GIGBID_EMBEDDINGS: hash, MODEL_PROFILE: offline}
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # supported by the pinned Playwright version
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -13,5 +13,12 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: pytest -q
-      - run: cd apps/web && npm ci && npm run build && npx playwright install --with-deps chromium && npx playwright test
+      - run: npm ci
+        working-directory: apps/web
+      - run: npm run build
+        working-directory: apps/web
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - run: npx playwright test
+        working-directory: apps/web
         env: {PYTHON: python}

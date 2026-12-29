@@ -1,5 +1,6 @@
 """Open embedding model and cross-encoder on CPU (fastembed/ONNX), with a hashed fallback for CI."""
 import hashlib
+import os
 import re
 from functools import lru_cache
 
@@ -35,7 +36,7 @@ def _model():
         return None
     from fastembed import TextEmbedding
 
-    return TextEmbedding(name)
+    return TextEmbedding(name, threads=int(os.environ.get("EMBED_THREADS", 0)) or None)  # a container can see all of its host's cores
 
 
 def embed_many(texts: list[str]) -> np.ndarray:
